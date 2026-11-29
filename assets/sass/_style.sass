@@ -183,6 +183,21 @@ header#document-header.is-sticky .dropdown-menu,
 html.has-menu-opened header#document-header .dropdown-menu
     +background-grid-lines
 
+// Header: dropdown shadow instead of overlay
+
+header#document-header
+    transition: transform $header-sticky-transition
+    .dropdown-menu
+        transition: none
+    @include media-breakpoint-up(desktop)
+        .dropdown-menu
+            box-shadow: 0 0 0 100vmax $body-overlay-color
+            clip-path: inset(0 -100vmax -100vmax)
+
+@include media-breakpoint-up(desktop)
+    html.has-menu-opened:not(.has-modal-opened, .has-offcanvas-opened) body::after
+        opacity: 0
+
 // Header: menu
 
 .menu .dropdown-menu
