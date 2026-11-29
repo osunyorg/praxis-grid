@@ -66,6 +66,10 @@
             left: pxToRem(10)
     hgroup:has(.#{$subtitle}) .#{$title} a::after
         content: none
+    .#{$title}:not(hgroup .#{$title})
+        @include h3
+        a
+            @include icon(arrow-right-line, after, true)
 
 // Mixins: categories
 
