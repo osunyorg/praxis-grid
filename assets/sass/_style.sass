@@ -219,7 +219,7 @@ footer#document-footer
 .hero
     padding-bottom: 0
     + .breadcrumb-container
-        margin-top: calc(var(--grid-gutter) * 2)
+        margin-top: var(--block-space-y)
     .content
         h1:has(> span)
             @include h3
@@ -239,9 +239,9 @@ footer#document-footer
 
 \:is(.persons__page, .administrators__term, .authors__term, .researchers__term, .teachers__term) .hero--with-image:has(> .container:where(:only-child))
     @include media-breakpoint-down(desktop)
-        margin-bottom: calc(#{columns(2)} + var(--grid-gutter) * 2)
+        margin-bottom: calc(#{columns(2)} + var(--block-space-y))
     @include media-breakpoint-down(md)
-        margin-bottom: calc(#{columns(3)} + var(--grid-gutter) * 2)
+        margin-bottom: calc(#{columns(3)} + var(--block-space-y))
 
 // Hero: square image (must stay before the themes and projects rule)
 
@@ -340,6 +340,14 @@ body:is(.pages__section, .projects__page) .hero--image-square
         blockquote.is-long p
             font-size: inherit
             line-height: inherit
+    @include media-breakpoint-down(desktop)
+        .avatar
+            margin-right: var(--grid-gutter)
+            min-width: 0
+            width: columns(2)
+    @include media-breakpoint-down(md)
+        .avatar
+            width: var(--background-grid-column)
 
 // Slider
 
@@ -466,6 +474,12 @@ body:is(.pages__section, .projects__page) .hero--image-square
 table caption
     +caption-text
 
+// Captions: credit spacing
+
+.block-image figcaption .credit
+    @include media-breakpoint-down(desktop)
+        margin-top: $rich-text-vertical-space-before
+
 .hero .content figure figcaption .credit,
 .block-gallery figure .credit *,
 .block-image figcaption .credit p
@@ -539,6 +553,12 @@ $timeline-line-gap: calc(#{$block-timeline-bullet-width} / 2 + #{space(2)})
         background: var(--color-border)
         margin-bottom: space(2)
         margin-top: calc(#{$block-timeline-bullet-width} + #{space(2)})
+    @include media-breakpoint-down(desktop)
+        &::before
+            left: calc(#{$block-timeline-bullet-width} / -2)
+        &::after
+            left: calc(var(--border-width) / -2)
+            margin-left: 0
     @include in-page-without-sidebar
         &::before,
         &::after
@@ -674,6 +694,9 @@ $card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list,
         margin-top: 0
         padding-bottom: calc(var(--grid-gutter) / 2)
         padding-top: calc(var(--grid-gutter) / 2)
+        @include media-breakpoint-down(md)
+            padding-bottom: var(--grid-gutter)
+            padding-top: var(--grid-gutter)
 
 #{$card-lists}
     +card-list-spacing
@@ -683,7 +706,7 @@ $card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list,
 // Breadcrumb: spacing below
 
 .breadcrumb-container
-    margin-bottom: calc(var(--grid-gutter) * 2)
+    margin-bottom: var(--block-space-y)
 
 .breadcrumb-container ~ .document-content
     > .blocks > .block:first-child
