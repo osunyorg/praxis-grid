@@ -404,6 +404,26 @@ body:is(.pages__section, .projects__page) .hero--image-square
     @include media-breakpoint-up(md)
         grid-column-gap: var(--grid-gutter) !important
 
+.organization .media
+    border: var(--border-width) solid var(--color-border)
+    margin-inline: calc(var(--border-width) / -2)
+    transition: border-color $color-duration ease
+    &--logo img
+        mix-blend-mode: multiply
+
+.organizations__page .document-content .organization-presentation-container + .organization-logo
+    picture
+        background: transparent
+        border: var(--border-width) solid var(--color-border)
+        margin-inline: calc(var(--border-width) / -2)
+        @include media-breakpoint-down(md)
+            width: calc(var(--background-grid-column) * 2 + var(--grid-gutter) + var(--border-width))
+    img
+        mix-blend-mode: multiply
+
+.organization:has(.organization-title a:hover, .organization-title a:focus-visible) .media
+    border-color: var(--color-text)
+
 // Captions
 
 .block-image figcaption,
