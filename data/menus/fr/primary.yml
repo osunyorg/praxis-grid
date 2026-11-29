@@ -81,8 +81,8 @@ items:
     kind: page
     new_tab: false
     children:
-    - title: Recherche-action
-      slug: recherche-action
+    - title: Accompagnement
+      slug: accompagnement
       target: "/services/pour-laboratoires/recherche-action/"
       kind: page
       new_tab: false
