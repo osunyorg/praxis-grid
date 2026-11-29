@@ -476,6 +476,14 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
 .file:not(.with-download)::before
     margin-right: space(4)
 
+// Blocks: definitions
+
+.block-definitions details
+    &:hover summary::after
+        transform: none
+    &[open]:has(> summary:hover)::after
+        border-bottom-color: $block-definition-border-color-hovered
+
 // Captions
 
 .block-image figcaption,
