@@ -216,6 +216,13 @@ footer#document-footer
                 color: inherit
                 margin-top: $spacing-1
 
+// Breadcrumb: bottom line
+
+.breadcrumb-container::after
+    border-bottom: var(--border-width) solid var(--color-border)
+    content: ""
+    display: block
+
 // Hero: square image (must stay before the themes and projects rule)
 
 body:not(.persons__page) .hero--image-square
