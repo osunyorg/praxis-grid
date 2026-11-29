@@ -306,9 +306,37 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
     h1
         margin-bottom: $spacing-3
 
+// Blocks: persons avatar
+
+.persons--grid
+    @include in-page-with-sidebar
+        .person
+            gap: var(--grid-gutter)
+            .avatar
+                min-width: 0
+                width: columns(1)
+            .description
+                margin-top: 0
+            .person-name
+                margin-top: calc((#{columns(1)} - 1lh) / 2)
+
+// Blocks: persons and organizations titles
+
+.block-persons .persons .person .person-name,
+.block-organizations .organizations .organization .organization-title,
+.block-organizations .organizations--grid.with-summaries .organization .organization-content .organization-title,
+.publications__page .document-content > .container .document-sidebar [itemprop="author"] .person .name
+    @include h6
+    @include media-breakpoint-down(desktop)
+        @include h5
+        font-weight: $heading-font-weight
+        text-transform: none
+
 // Publication: authors
 
 .publications__page .document-content > .container .document-sidebar [itemprop="author"] .person
+    .name a
+        @extend %underline-on-hover
     @include media-breakpoint-up(desktop)
         column-gap: var(--grid-gutter)
         .avatar
@@ -691,15 +719,7 @@ table thead
     object-position: left center
 
 .pages--grid .page .media:has(picture.is-svg)
-    --illustration-size: calc(var(--background-grid-column) * 2 + var(--grid-gutter))
-    overflow: visible
-    picture
-        display: block
-    img
-        aspect-ratio: 1
-        +illustration-padded
-    @include media-breakpoint-up(md)
-        --illustration-size: calc(#{columns(3)} + var(--grid-gutter))
+    +small-card-illustration
 
 // Cards: categories
 
