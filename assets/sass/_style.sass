@@ -8,6 +8,18 @@
     max-width: none
     width: calc(var(--illustration-size) * #{$illustration-size + $illustration-padding * 2} / #{$illustration-size})
 
+=small-card-illustration
+    --illustration-size: calc(var(--background-grid-column) * 2 + var(--grid-gutter))
+    margin-bottom: $spacing-3
+    overflow: visible
+    picture
+        display: block
+    img
+        aspect-ratio: 1
+        +illustration-padded
+    @include media-breakpoint-up(md)
+        --illustration-size: #{columns(2)}
+
 // Mixins: cards
 
 =pages-one-row($count, $columns, $columns-md)
@@ -257,7 +269,7 @@ body:not(.persons__page) .hero--image-square
 
 // Hero: themes and projects square image
 
-body:is(.pages__section, .projects__page) .hero--image-square
+body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--image-square
     @include media-breakpoint-down(desktop)
         margin-bottom: 0
         .content
@@ -404,16 +416,7 @@ body:is(.pages__section, .projects__page) .hero--image-square
     .name
         @include h4
     figure.media:has(picture.is-svg)
-        --illustration-size: calc(var(--background-grid-column) * 2 + var(--grid-gutter))
-        margin-bottom: $spacing-3
-        overflow: visible
-        picture
-            display: block
-        img
-            aspect-ratio: 1
-            +illustration-padded
-        @include media-breakpoint-up(md)
-            --illustration-size: #{columns(2)}
+        +small-card-illustration
 
 // Blocks: key figures
 
@@ -430,6 +433,10 @@ body:is(.pages__section, .projects__page) .hero--image-square
     strong
         @include h1
         margin-inline-end: 0
+    @include media-breakpoint-down(md)
+        @include small
+        > span
+            @include body-text
 
 // Blocks: organizations
 
@@ -648,6 +655,17 @@ table thead
     @include media-breakpoint-up(md)
         --illustration-size: calc(#{columns(3)} + var(--grid-gutter))
 
+// Cards: categories
+
+$category-types: events, exhibitions, jobs, posts, projects, publications // Custom
+
+.categories .category-item
+    .media:has(picture.is-svg)
+        +small-card-illustration
+        order: -1
+    @each $type in $category-types
+        +card-titles(#{$type}_category-title, #{$type}_category-subtitle)
+
 // Cards: 4 or 5 without description, one row on desktop
 
 +pages-one-row(4, 4, 2)
@@ -725,6 +743,12 @@ $card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list,
 
 p.more[aria-hidden="true"]:not(.author-content .more)
     display: none
+
+// Cards: project image spacing
+
+.projects:not(.projects--list) .project .media
+    @include media-breakpoint-down(desktop)
+        margin-bottom: $spacing-3
 
 // Cards: project year before categories
 
