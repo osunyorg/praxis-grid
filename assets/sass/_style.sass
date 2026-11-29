@@ -309,6 +309,18 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
     h1
         margin-bottom: $spacing-3
 
+// Persons: name arrow
+
+article.person :is(.person-name, .name):has(a)
+    @include icon(arrow-right-line, after, true)
+    &::after
+        left: 0
+        position: relative
+        transition: left $arrow-duration $arrow-ease-transition
+
+article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
+    left: pxToRem(10)
+
 // Blocks: persons avatar
 
 .persons--grid
@@ -338,8 +350,9 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
 // Publication: authors
 
 .publications__page .document-content > .container .document-sidebar [itemprop="author"] .person
-    .name a
-        @extend %underline-on-hover
+    .name a,
+    .name a:hover
+        text-decoration: none
     @include media-breakpoint-up(desktop)
         column-gap: var(--grid-gutter)
         .avatar
