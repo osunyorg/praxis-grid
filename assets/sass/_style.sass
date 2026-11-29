@@ -135,12 +135,15 @@
 
 // Background grid
 
-body
-    --background-grid-column: calc((var(--grid-width) - var(--grid-gutter) * #{$background-grid-columns-mobile + 1}) / #{$background-grid-columns-mobile})
+=background-grid-lines
     background-image: repeating-linear-gradient(to right, $background-grid-color 0 $border-width, transparent $border-width var(--background-grid-column), $background-grid-color var(--background-grid-column) calc(var(--background-grid-column) + #{$border-width}), transparent calc(var(--background-grid-column) + #{$border-width}) calc(var(--background-grid-column) + var(--grid-gutter)))
     background-position: center top
     background-repeat: no-repeat
     background-size: calc(var(--grid-width) - var(--grid-gutter) * 2 + #{$border-width}) 100%
+
+body
+    --background-grid-column: calc((var(--grid-width) - var(--grid-gutter) * #{$background-grid-columns-mobile + 1}) / #{$background-grid-columns-mobile})
+    +background-grid-lines
     @include media-breakpoint-up(md)
         --background-grid-column: var(--column-width)
 
@@ -843,6 +846,66 @@ $card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list,
 
 .organizations__page .document-content .organization-presentation-container:not(:has(*)) + .organization-logo
     margin-top: 0
+
+// Section taxonomies
+
+.breadcrumb-container:has(~ .document-content > .section-taxonomies-container:first-child)
+    margin-bottom: 0
+
+.breadcrumb-container ~ .document-content > .section-taxonomies-container:first-child
+    margin-bottom: var(--block-space-y)
+    margin-top: 0
+    &::after
+        border-bottom: var(--border-width) solid var(--color-border)
+        content: ""
+        display: block
+        transition: border-color $color-duration ease
+    &:has(.dropdown > button:hover, .dropdown > button:focus-visible)::after
+        border-bottom-color: var(--color-text)
+    .taxonomies-list--dropdown
+        align-items: center
+        margin-bottom: 0
+        margin-top: 0
+        min-height: $spacing-5
+        @include media-breakpoint-down(md)
+            justify-content: center
+            .dropdown
+                margin-top: 0
+        .dropdown > button
+            line-height: var(--meta-line-height)
+            margin-bottom: -$spacing-2
+    + .container > :first-child
+        margin-top: 0
+
+.section-taxonomies-container .dropdown
+    --dropdown-background: var(--color-background)
+    @include media-breakpoint-down(md)
+        position: static
+        .taxonomy-categories
+            left: 0
+            right: 0
+            top: 100%
+    > button[aria-expanded="true"]
+        background: transparent
+    .taxonomy-categories
+        +background-grid-lines
+        > ul
+            @include grid(2, false, $spacing-3)
+            @include grid(4, md, $spacing-3)
+            @include grid(6, desktop, $spacing-3)
+        > ul > li a
+            @include h6
+            @include media-breakpoint-down(desktop)
+                @include h5
+                font-weight: $heading-font-weight
+                text-transform: none
+        li a::after
+            left: 0
+            position: relative
+            transition: left $arrow-duration $arrow-ease-transition
+        li a:hover::after,
+        li a:focus-visible::after
+            left: pxToRem(10)
 
 // Cards: more
 
