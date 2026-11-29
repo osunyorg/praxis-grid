@@ -438,6 +438,33 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
         > span
             @include body-text
 
+// Blocks: links cards
+
+.block-links--cards li
+    margin-inline: calc(var(--border-width) / -2)
+    &::after
+        border: var(--border-width) solid var(--color-border)
+        content: ""
+        inset: 0
+        pointer-events: none
+        position: absolute
+        transition: border-color $color-duration ease
+    .link-content
+        padding: space(6)
+        a
+            @include h4
+            display: block
+            &::after
+                bottom: auto
+                display: inline
+                position: static
+                right: auto
+        p
+            @include body-text
+            margin-top: $spacing-2
+    &:has(a:hover, a:focus-visible)::after
+        border-color: var(--color-text)
+
 // Blocks: organizations
 
 .organizations--grid
