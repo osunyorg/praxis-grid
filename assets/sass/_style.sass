@@ -829,6 +829,14 @@ $card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list,
     @include in-page-with-or-without-sidebar
         +card-list-spacing
 
+// Lists: section pages spacing
+
+body[class*="__section"]:not(.pages__section) .document-content > .container
+    .publications .publication,
+    \:is(#{$card-lists}) > li:nth-child(n)
+        padding-bottom: calc(var(--block-space-y) / 2)
+        padding-top: calc(var(--block-space-y) / 2)
+
 // Breadcrumb: spacing below
 
 .breadcrumb-container
@@ -986,6 +994,21 @@ $navigation-arrow-shift: pxToRem(10) // Custom
             transform: translateX(calc(-1 * #{$navigation-arrow-shift}))
         ul .next:has(a:hover, a:focus-visible) span::after
             transform: translateX($navigation-arrow-shift)
+
+// Publications: statistics
+
+.breadcrumb-container:has(~ .document-content > .container:first-child > .publications-statistics:first-child)
+    margin-bottom: 0
+
+.breadcrumb-container ~ .document-content > .container:first-child:has(> .publications-statistics:first-child)
+    margin-top: 0
+
+.publications-statistics
+    border-bottom: var(--border-width) solid var(--color-border)
+    padding-bottom: calc(var(--block-space-y) / 2)
+    padding-top: calc(var(--block-space-y) / 2)
+    + .publications
+        margin-top: 0
 
 // Publications: list
 
