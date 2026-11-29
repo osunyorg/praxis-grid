@@ -207,7 +207,7 @@ footer#document-footer
 .hero
     padding-bottom: 0
     + .breadcrumb-container
-        margin-top: $spacing-5
+        margin-top: calc(var(--grid-gutter) * 2)
     .content
         h1:has(> span)
             @include h3
@@ -222,6 +222,14 @@ footer#document-footer
     border-bottom: var(--border-width) solid var(--color-border)
     content: ""
     display: block
+
+// Hero: person image overflow
+
+\:is(.persons__page, .administrators__term, .authors__term, .researchers__term, .teachers__term) .hero--with-image:has(> .container:where(:only-child))
+    @include media-breakpoint-down(desktop)
+        margin-bottom: calc(#{columns(2)} + var(--grid-gutter) * 2)
+    @include media-breakpoint-down(md)
+        margin-bottom: calc(#{columns(3)} + var(--grid-gutter) * 2)
 
 // Hero: square image (must stay before the themes and projects rule)
 
@@ -653,6 +661,24 @@ $card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list,
     +card-list-spacing
     @include in-page-with-or-without-sidebar
         +card-list-spacing
+
+// Breadcrumb: spacing below
+
+.breadcrumb-container
+    margin-bottom: calc(var(--grid-gutter) * 2)
+
+.breadcrumb-container ~ .document-content
+    > .blocks > .block:first-child
+        margin-top: var(--grid-gutter)
+    > :is(.container:first-child, .agenda-filters + .container) > :first-child
+        margin-top: 0
+        &:is(#{$card-lists}) > li:first-child
+            padding-top: 0
+    > .agenda-filters:not(:has(.container > *))
+        display: none
+
+.organizations__page .document-content .organization-presentation-container:not(:has(*)) + .organization-logo
+    margin-top: 0
 
 // Cards: more
 
