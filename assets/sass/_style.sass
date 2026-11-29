@@ -198,6 +198,25 @@ header#document-header
     html.has-menu-opened:not(.has-modal-opened, .has-offcanvas-opened) body::after
         opacity: 0
 
+// Header: dropdown links
+
+header#document-header .dropdown-menu
+    .dropdown-menu-title
+        @include h3
+        @include icon(arrow-right-line, after, true)
+        &,
+        &:hover
+            text-decoration-color: transparent
+        &::after
+            left: 0
+            position: relative
+            transition: left $arrow-duration $arrow-ease-transition
+        &:hover::after,
+        &:focus-visible::after
+            left: pxToRem(10)
+    .nav-level-2 a:hover
+        text-decoration-color: $control-border-color
+
 // Header: menu
 
 .menu .dropdown-menu
