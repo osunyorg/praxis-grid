@@ -470,6 +470,12 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
 .contacts-details .meta
     color: var(--color-text-alt)
 
+// Files: icon spacing
+
+.file.with-download::before,
+.file:not(.with-download)::before
+    margin-right: space(4)
+
 // Captions
 
 .block-image figcaption,
