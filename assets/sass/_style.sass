@@ -524,6 +524,10 @@ $timeline-line-gap: calc(#{$block-timeline-bullet-width} / 2 + #{space(2)})
         [itemprop="text"]:first-child
             margin-left: columns(4)
 
+.block-timeline--horizontal
+    padding-bottom: 0
+    padding-top: 0
+
 .block-timeline--horizontal .timeline-event
     .title
         @include h4
@@ -566,6 +570,9 @@ table thead
 
 .block-video--player
     @include in-page-without-sidebar
+        .block-content
+            padding-bottom: 0
+            padding-top: 0
         .lazy-video-player::after
             backdrop-filter: blur($video-overlay-blur)
 
