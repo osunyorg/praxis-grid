@@ -132,11 +132,7 @@
 
 // Grid
 
-html
-    container-type: inline-size
-
 \:root
-    --rvw: 1cqw
     @include media-breakpoint-up(md)
         --grid-gutter: #{$grid-gutter-md}
         --grid-gutter-negative: calc(var(--grid-gutter) * -1)
@@ -410,6 +406,17 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
     @include lead-hero
     h1
         margin-bottom: $spacing-3
+
+// Persons and organizations: grayscale media
+
+article.person .avatar img,
+.organization .media--logo img
+    filter: $media-grayscale-filter
+    transition: filter $color-duration ease
+
+article.person:has(a:hover, a:focus-visible) .avatar img,
+.organization:has(.organization-title a:hover, .organization-title a:focus-visible) .media--logo img
+    filter: none
 
 // Persons: name arrow
 
