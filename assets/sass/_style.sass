@@ -181,11 +181,14 @@ footer#document-footer
 // Header: background grid
 
 header#document-header.is-sticky,
-html.has-menu-opened header#document-header,
+html.has-menu-opened header#document-header
+    +background-grid-lines
+
 header#document-header .dropdown-menu,
 header#document-header.is-sticky .dropdown-menu,
 html.has-menu-opened header#document-header .dropdown-menu
-    +background-grid-lines
+    @include media-breakpoint-up(desktop)
+        +background-grid-lines
 
 // Header: dropdown shadow instead of overlay
 
