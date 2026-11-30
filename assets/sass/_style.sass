@@ -132,7 +132,11 @@
 
 // Grid
 
+html
+    container-type: inline-size
+
 \:root
+    --rvw: 1cqw
     @include media-breakpoint-up(md)
         --grid-gutter: #{$grid-gutter-md}
         --grid-gutter-negative: calc(var(--grid-gutter) * -1)
