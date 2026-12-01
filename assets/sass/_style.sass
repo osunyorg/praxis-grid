@@ -565,6 +565,11 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
     @include media-breakpoint-down(md)
         .avatar
             width: var(--background-grid-column)
+    @include in-page-with-sidebar
+        .avatar
+            margin-right: var(--grid-gutter)
+            min-width: 0
+            width: columns(1)
 
 // Slider
 
