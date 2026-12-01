@@ -48,7 +48,7 @@ to = "/services/pour-laboratoires/transfert/"
 
 [[redirects]]
 from = "/services/recherche-action/index.html"
-to = "/services/pour-laboratoires/recherche-action/"
+to = "/services/pour-laboratoires/accompagnement/"
 
 [[redirects]]
 from = "/agenda/index.html"
@@ -63,12 +63,16 @@ from = "/services/valorisation/index.html"
 to = "/services/pour-laboratoires/valorisation/"
 
 [[redirects]]
+from = "/services/pour-laboratoires/recherche-action/index.html"
+to = "/services/pour-laboratoires/accompagnement/"
+
+[[redirects]]
 from = "/services/organisations-1/innovation/index.html"
 to = "/services/pour-organisations/innovation/"
 
 [[redirects]]
 from = "/services/laboratoires-1/recherche-action/index.html"
-to = "/services/pour-laboratoires/recherche-action/"
+to = "/services/pour-laboratoires/accompagnement/"
 
 [[redirects]]
 from = "/services/organisations-1/acculturation/index.html"

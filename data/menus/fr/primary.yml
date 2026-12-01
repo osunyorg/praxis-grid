@@ -83,13 +83,13 @@ items:
     children:
     - title: Accompagnement
       slug: accompagnement
-      target: "/services/pour-laboratoires/recherche-action/"
+      target: "/services/pour-laboratoires/accompagnement/"
       kind: page
       new_tab: false
       children: []
       descendants_targets: []
-      path: "/pages/services/pour-laboratoires/recherche-action"
-      file: content/fr/pages/services/pour-laboratoires/recherche-action/_index.html
+      path: "/pages/services/pour-laboratoires/accompagnement"
+      file: content/fr/pages/services/pour-laboratoires/accompagnement/_index.html
     - title: Transfert
       slug: transfert
       target: "/services/pour-laboratoires/transfert/"
@@ -109,7 +109,7 @@ items:
       path: "/pages/services/pour-laboratoires/valorisation"
       file: content/fr/pages/services/pour-laboratoires/valorisation/_index.html
     descendants_targets:
-    - "/services/pour-laboratoires/recherche-action/"
+    - "/services/pour-laboratoires/accompagnement/"
     - "/services/pour-laboratoires/transfert/"
     - "/services/pour-laboratoires/valorisation/"
     path: "/pages/services/pour-laboratoires"
@@ -155,7 +155,7 @@ items:
     file: content/fr/pages/services/pour-organisations/_index.html
   descendants_targets:
   - "/services/pour-laboratoires/"
-  - "/services/pour-laboratoires/recherche-action/"
+  - "/services/pour-laboratoires/accompagnement/"
   - "/services/pour-laboratoires/transfert/"
   - "/services/pour-laboratoires/valorisation/"
   - "/services/pour-organisations/"
