@@ -926,6 +926,8 @@ $category-types: events, exhibitions, jobs, posts, projects, publications // Cus
     +card-titles(project-title, project-subtitle)
     @include in-page-with-or-without-sidebar
         +card-titles(project-title, project-subtitle)
+    @include in-page-with-sidebar
+        align-items: flex-start
 
 .block-pages--large .pages article.page
     +card-titles(page-title, page-subtitle)
