@@ -811,6 +811,12 @@ $timeline-line-gap: calc(#{$block-timeline-bullet-width} / 2 + #{space(2)})
         &::after
             left: calc(var(--border-width) / -2)
             margin-left: 0
+    @include in-page-with-sidebar
+        &::before
+            left: calc(var(--grid-gutter) / -2 - #{$block-timeline-bullet-width} / 2)
+        &::after
+            left: calc((var(--grid-gutter) + var(--border-width)) / -2)
+            margin-left: 0
     @include in-page-without-sidebar
         &::before,
         &::after
