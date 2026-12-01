@@ -137,6 +137,13 @@
         --grid-gutter: #{$grid-gutter-md}
         --grid-gutter-negative: calc(var(--grid-gutter) * -1)
 
+// Page spacing
+
+body
+    --page-space-y: #{$page-space-y}
+    @include media-breakpoint-up(desktop)
+        --page-space-y: #{$page-space-y-desktop}
+
 // Background grid
 
 =background-grid-lines
@@ -332,7 +339,7 @@ footer#document-footer
 .hero
     padding-bottom: 0
     + .breadcrumb-container
-        margin-top: var(--block-space-y)
+        margin-top: var(--page-space-y)
     .content
         h1:has(> span)
             @include h3
@@ -956,13 +963,13 @@ $card-lists: ".categories--list, .events--list, .exhibitions--list, .jobs--list,
 body[class*="__section"]:not(.pages__section) .document-content > .container
     .publications .publication,
     \:is(#{$card-lists}) > li:nth-child(n)
-        padding-bottom: calc(var(--block-space-y) / 2)
-        padding-top: calc(var(--block-space-y) / 2)
+        padding-bottom: calc(var(--page-space-y) / 2)
+        padding-top: calc(var(--page-space-y) / 2)
 
 // Breadcrumb: spacing below
 
 .breadcrumb-container
-    margin-bottom: var(--block-space-y)
+    margin-bottom: var(--page-space-y)
 
 .breadcrumb-container ~ .document-content
     > .blocks > .block:first-child
@@ -983,7 +990,7 @@ body[class*="__section"]:not(.pages__section) .document-content > .container
     margin-bottom: 0
 
 .breadcrumb-container ~ .document-content > .section-taxonomies-container:first-child
-    margin-bottom: var(--block-space-y)
+    margin-bottom: var(--page-space-y)
     margin-top: 0
     &::after
         border-bottom: var(--border-width) solid var(--color-border)
@@ -1127,8 +1134,8 @@ $navigation-arrow-shift: pxToRem(10) // Custom
 
 .publications-statistics
     border-bottom: var(--border-width) solid var(--color-border)
-    padding-bottom: calc(var(--block-space-y) / 2)
-    padding-top: calc(var(--block-space-y) / 2)
+    padding-bottom: calc(var(--page-space-y) / 2)
+    padding-top: calc(var(--page-space-y) / 2)
     + .publications
         margin-top: 0
 
