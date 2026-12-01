@@ -30,3 +30,8 @@ params:
     index:
       options:
         with_more: false
+  projects:
+    index:
+      layout: large
+      options:
+        year: true
