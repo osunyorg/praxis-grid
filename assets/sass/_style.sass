@@ -407,6 +407,12 @@ body:is(.pages__section, .projects__page, [class*="_categories__term"]) .hero--i
             .hero-text
                 width: columns(8)
 
+// Hero: project image aligned with title
+
+.projects__page .hero .content figure
+    @include media-breakpoint-up(desktop)
+        margin-top: $spacing-5
+
 // Hero: publication details
 
 .publications__page .hero hgroup
