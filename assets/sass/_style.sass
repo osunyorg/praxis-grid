@@ -130,6 +130,38 @@
             margin-top: calc(-1lh - #{$spacing-2})
             width: fit-content
 
+// Mixins: color schemes
+
+=color-scheme($text, $background, $background-alt, $selection, $selection-background)
+    --color-text: #{$text}
+    --color-background: #{$background}
+    --color-background-alt: #{$background-alt}
+    --color-selection: #{$selection}
+    --color-selection-background: #{$selection-background}
+    --color-accent: #{$color-accent}
+    --color-text-alt: #{$color-text-alt}
+    --color-border: #{$color-border}
+    --btn-color: #{$btn-color}
+    --btn-background: #{$btn-background}
+    --btn-border: #{$btn-border}
+    --btn-hover-color: #{$btn-hover-color}
+    --btn-hover-border: #{$btn-hover-border}
+    --btn-disabled-color: #{$btn-disabled-color}
+    --btn-disabled-background: #{$btn-disabled-background}
+    --btn-disabled-border: #{$btn-disabled-border}
+    --dropdown-background: var(--color-background-alt)
+    --dropdown-border-color: var(--color-border)
+    --dropdown-color: var(--color-text)
+    --dropdown-hover-color: var(--color-background)
+    --dropdown-hover-background: var(--color-accent)
+    color: var(--color-text)
+
+=reverse-colors
+    +color-scheme($color-dark-text, $color-dark-background, $color-dark-background-alt, $color-dark-selection, $color-dark-selection-background)
+
+=default-colors
+    +color-scheme($color-text, $color-background, $color-background-alt, $color-selection, $color-selection-background)
+
 // Grid
 
 \:root
@@ -322,17 +354,10 @@ header#document-header .dropdown-menu
             white-space: normal !important
             width: auto !important
 
-// Footer: top line
+// Footer: reverse colors
 
 footer#document-footer
-    padding-top: 0
-    &::before
-        border-top: var(--border-width) solid var(--color-border)
-        content: ""
-        display: block
-        margin: 0 auto $spacing-5
-        max-width: calc(100% - var(--grid-gutter) * 2)
-        width: calc(var(--grid-width) - var(--grid-gutter) * 2)
+    +reverse-colors
 
 // Hero
 
@@ -773,6 +798,23 @@ table caption
         .call_to_action--without-image:not(.call_to_action--without-text) > div .actions
             grid-row: 2
             margin-top: $spacing-3
+
+// Blocks: accent background reverse colors
+
+.block-call_to_action--accent_background,
+.block-chapter--accent_background
+    +reverse-colors
+    @include in-page-with-sidebar
+        +default-colors
+
+.block-call_to_action--accent_background .call_to_action > div,
+.block-chapter--accent_background .chapter
+    @include in-page-with-sidebar
+        +reverse-colors
+
+.block-call_to_action--accent_background .call_to_action > div
+    @include in-page-with-sidebar
+        --cta-background-color: #{$block-call-to-action-accent-background}
 
 // Blocks: chapter
 
