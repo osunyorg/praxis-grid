@@ -676,6 +676,7 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
 // Blocks: links cards
 
 .block-links--cards li
+    +reverse-colors
     margin-inline: calc(var(--border-width) / -2)
     &::after
         border: var(--border-width) solid var(--color-border)
@@ -697,8 +698,11 @@ article.person:has(a:hover, a:focus-visible) :is(.person-name, .name)::after
         p
             @include body-text
             margin-top: $spacing-2
-    &:has(a:hover, a:focus-visible)::after
-        border-color: var(--color-text)
+    &:has(a:hover, a:focus-visible)
+        +default-colors
+        background-color: var(--color-background)
+        &::after
+            border-color: var(--color-text)
 
 // Blocks: organizations
 
