@@ -196,6 +196,33 @@ body
     > * + :is(h1, h2, h3, h4, h5, h6)
         margin-top: $rich-text-vertical-space-before-heading
 
+// Rich text: square bullets on the grid line
+
+$list-bullet-size: $block-timeline-bullet-width // Custom
+
+.rich-text ul
+    --list-indent: var(--body-size)
+    list-style-type: "\200B"
+    padding-left: var(--list-indent)
+    ul
+        --list-indent: #{$spacing-2}
+        list-style-type: "\200B"
+        @include media-breakpoint-up(desktop)
+            --list-indent: #{$spacing-3}
+    > li
+        position: relative
+        &::before
+            background: currentColor
+            content: ""
+            height: $list-bullet-size
+            left: calc(var(--list-indent) * -1 - #{$list-bullet-size} / 2)
+            position: absolute
+            top: calc((1lh - #{$list-bullet-size}) / 2)
+            width: $list-bullet-size
+    ul > li::before
+        background: none
+        border: var(--border-width) solid currentColor
+
 // Borders: controls
 
 form input:is([type="email"], [type="password"], [type="search"], [type="tel"], [type="text"]),
